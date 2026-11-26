@@ -109,7 +109,7 @@ runs:
         echo "Installing protoc for $PROTOC_ARCH"
         PB_REL="https://github.com/protocolbuffers/protobuf/releases"
         curl -L ${PB_REL}/download/v${{ inputs.protoc-version }}/protoc-${{ inputs.protoc-version }}-linux-${PROTOC_ARCH}.zip -o protoc.zip
-        unzip protoc.zip -d $HOME/.local
+        unzip -o protoc.zip -d $HOME/.local
         rm protoc.zip
         sudo ln -sf $HOME/.local/bin/protoc /usr/local/bin/protoc
         protoc --version
